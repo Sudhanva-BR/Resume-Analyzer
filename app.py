@@ -707,7 +707,7 @@ def _to_excel(results: list[dict]) -> bytes:
         # 6. LeetCode
         sub_items.append(_make_platform_item("leetcode", "LeetCode"))
 
-        # 7. Caught in questions (if candidate was caught in contests)
+        # 7. Cheated in contests (if candidate was caught in contests)
         caught_cnt = r.get("caught_count", 0)
         if caught_cnt == 0:
             cp = r.get("caught_penalties", [])
@@ -717,7 +717,7 @@ def _to_excel(results: list[dict]) -> bytes:
                 caught_cnt = len(cp)
         if caught_cnt > 0:
             sub_items.append({
-                "text": f"Caught in {caught_cnt} question{'s' if caught_cnt > 1 else ''}",
+                "text": f"Cheated in {caught_cnt} question{'s' if caught_cnt > 1 else ''}",
                 "url": None,
             })
 
